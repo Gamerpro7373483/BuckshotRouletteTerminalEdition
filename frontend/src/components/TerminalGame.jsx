@@ -83,11 +83,14 @@ const TerminalGame = () => {
     setGameState(prev => ({ ...prev, ...result.newState }));
     
     if (result.outcome === 'blank') {
+      soundEngine.playClick();
       await typeText(`\n*CLICK*\n\n💨 SALVA! Il nemico sorride...\nIl turno passa al nemico.\n`);
       setTimeout(() => aiTurn(), 2000);
     } else if (result.outcome === 'live') {
+      soundEngine.playGunshot();
       const damageText = result.damage > 1 ? `\n🪚 LA SEGA HA FATTO DANNO DOPPIO! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
       if (result.newState.aiLives <= 0) {
+        setTimeout(() => soundEngine.playVictory(), 500);
         await typeText(`\n💥 BOOM! 🎯${damageText}\n\nHAI UCCISO IL NEMICO!\n${mockGameData.getHitAnimation()}\n\nVittoria del round! +${result.scoreGained} punti`);
       } else {
         await typeText(`\n💥 BOOM! 🎯${damageText}\n\nHAI FERITO IL NEMICO! Vite nemico: ${'💙'.repeat(result.newState.aiLives)}\nContinui a giocare!\n`);
@@ -96,6 +99,7 @@ const TerminalGame = () => {
       
       if (result.newState.currentRound > 3) {
         setTimeout(async () => {
+          soundEngine.playVictory();
           await typeText(`\n🏆 VITTORIA TOTALE! 🏆\n\nHai completato tutti i round!\nPunteggio finale: ${result.newState.score}`);
           setTimeout(() => {
             setShowMenu(true);
