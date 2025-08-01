@@ -50,11 +50,17 @@ const TerminalGame = () => {
     if (result.outcome === 'blank') {
       await typeText(`\n*CLICK*\n\n💨 SALVA! HAI AVUTO FORTUNA.\nCONTINUI A GIOCARE...\n`);
     } else if (result.outcome === 'live') {
-      await typeText(`\n💥 BOOM! 💀\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
-      setTimeout(() => {
-        setShowMenu(true);
-        setGameState(mockGameData.initialGameState);
-      }, 5000);
+      const damageText = result.damage > 1 ? `\n🪚 LA SEGA HA FATTO DANNO DOPPIO! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
+      if (result.newState.playerLives <= 0) {
+        await typeText(`\n💥 BOOM! 💀${damageText}\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
+        setTimeout(() => {
+          setShowMenu(true);
+          setGameState(mockGameData.initialGameState);
+        }, 5000);
+      } else {
+        await typeText(`\n💥 BOOM! 🩸${damageText}\n\nSEI FERITO MA VIVO! Vite rimaste: ${'❤️'.repeat(result.newState.playerLives)}\nIl turno passa al nemico.\n`);
+        setTimeout(() => aiTurn(), 2000);
+      }
     }
   };
 
