@@ -222,7 +222,7 @@ export const mockGameData = {
       magnifier: "\n🔍 Hai usato la lente d'ingrandimento!\nVedi il prossimo colpo: " + (Math.random() < 0.5 ? "🔴 LETALE" : "⚪ SALVA"),
       cigarettes: "\n🚬 Hai fumato una sigaretta.\n+1 vita recuperata! Ti senti meglio...",
       handcuffs: "\n⛓️ Hai ammanettato l'avversario!\nSalterà il prossimo turno.",
-      saw: "\n🪚 Hai segato il fucile!\nIl prossimo colpo farà danno doppio!",
+      saw: "\n🪚 Hai segato il fucile!\nIl prossimo colpo farà DANNO DOPPIO (2 vite)!",
       beer: "\n🍺 Hai bevuto una birra.\nHai espulso il colpo attuale dal fucile!"
     };
 
@@ -233,7 +233,8 @@ export const mockGameData = {
       message: messages[itemType] || "Oggetto usato!",
       newState: {
         items: newItems,
-        playerLives: itemType === 'cigarettes' ? Math.min(3, gameState.playerLives + 1) : gameState.playerLives
+        playerLives: itemType === 'cigarettes' ? Math.min(6, gameState.playerLives + 1) : gameState.playerLives,
+        sawActive: itemType === 'saw' ? true : gameState.sawActive
       }
     };
   },
