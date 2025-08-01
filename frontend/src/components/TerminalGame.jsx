@@ -39,11 +39,13 @@ const TerminalGame = () => {
 
   const startGame = async () => {
     setShowMenu(false);
+    soundEngine.playRoundStart();
     await typeText("INIZIALIZZAZIONE BUCKSHOT ROULETTE...", 80);
     
     setTimeout(async () => {
       const newGameState = mockGameData.startNewGame();
       setGameState(newGameState);
+      soundEngine.playAmbient(); // Start ambient terminal hum
       await typeText(`\n ROUND ${newGameState.currentRound} - PREPARAZIONE IN CORSO... \n\n${mockGameData.getASCIITable()}\n\nTI SIEDI AL TAVOLO. L'ARIA È PESANTE.\nIL FUCILE GIACE DAVANTI A TE, CARICATO CON ${newGameState.totalShells} COLPI:\n- ${newGameState.liveShells} LETALI 🔴\n- ${newGameState.blankShells} SALVE ⚪\n\nTOCCA A TE...`);
     }, 2000);
   };
