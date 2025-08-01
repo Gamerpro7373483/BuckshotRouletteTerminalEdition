@@ -46,7 +46,7 @@ install.bat
 python buckshot_roulette.py
 ```
 
-### Linux/macOS
+### Linux
 ```bash
 # Scarica i file del gioco
 # Rendi eseguibile lo script
@@ -137,10 +137,6 @@ Oggetti:
 - ✅ Konsole
 - ✅ Terminator
 
-### macOS
-- ✅ Terminal.app
-- ✅ iTerm2 ⭐ (Raccomandato)
-
 ## ⚡ Ottimizzazioni per Terminale
 
 ### Windows
@@ -152,7 +148,7 @@ chcp 65001
 # Configura font con emoji (es. Cascadia Code)
 ```
 
-### Linux/macOS
+### Linux
 ```bash
 # Assicurati che LANG sia impostato per UTF-8
 export LANG=en_US.UTF-8
@@ -197,6 +193,7 @@ export LANG=en_US.UTF-8
 | **Esperienza** | Retro/Hacker | Moderna |
 | **Offline** | ✅ Completo | ❌ Richiede server |
 | **Personalizzazione** | ✅ Codice aperto | ❌ Limitata |
+| **Emojii** | ❌ Non Presenti | ✅ Presenti |
 
 ## 🚀 Avvio Rapido
 
