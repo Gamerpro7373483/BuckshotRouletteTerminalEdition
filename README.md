@@ -1,3 +1,4 @@
+# ⚠️For any problem, write in the "issues" section⚠️
 # Here are your Instructions for Windows Users
 + Download CODE .ZIP
 + Unzip the file and run "buckshot_roulette.py" if u need Python3.7+ (https://www.python.org/downloads/) Install it and try again
