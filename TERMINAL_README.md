@@ -7,7 +7,7 @@
 
 # 🔫 BUCKSHOT ROULETTE - TERMINAL EDITION
 
-Una versione nativa per terminale del famoso gioco "Buckshot Roulette" di Steam, completamente giocabile da riga di comando su **Windows CMD**, **Linux Terminal** e **macOS Terminal**.
+Una versione nativa per terminale del famoso gioco "Buckshot Roulette" di Steam, completamente giocabile da riga di comando su **Windows CMD** e **Linux Terminal**.
 
 ## 🎮 Caratteristiche
 
