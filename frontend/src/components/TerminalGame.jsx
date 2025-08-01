@@ -10,6 +10,7 @@ const TerminalGame = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [showMenu, setShowMenu] = useState(true);
   const [animationQueue, setAnimationQueue] = useState([]);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const terminalRef = useRef(null);
 
   // Typing effect
