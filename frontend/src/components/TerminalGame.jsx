@@ -257,6 +257,15 @@ const TerminalGame = () => {
         <div className="text-center mb-4">
           <div className="text-red-500 text-lg">BUCKSHOT ROULETTE - TERMINAL</div>
           <div className="text-sm text-gray-400">Round {gameState.currentRound} | Score: {gameState.score} | Lives: {'❤️'.repeat(gameState.playerLives)} | AI: {'💙'.repeat(gameState.aiLives)}</div>
+          <Button 
+            onClick={() => {
+              const newState = soundEngine.toggleSound();
+              setSoundEnabled(newState);
+            }}
+            className="mt-2 bg-gray-800 hover:bg-gray-700 text-white px-3 py-1 text-xs"
+          >
+            🔊 {soundEnabled ? 'ON' : 'OFF'}
+          </Button>
         </div>
 
         {/* Game Area */}
