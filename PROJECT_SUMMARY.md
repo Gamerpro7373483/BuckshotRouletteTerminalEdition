@@ -15,7 +15,7 @@ Hai ora **DUE VERSIONI COMPLETE** di Buckshot Roulette:
 **URL**: http://localhost:3000
 
 ### 2. 💻 VERSIONE TERMINALE (Python)
-- **Cross-platform**: Windows CMD, Linux, macOS
+- **Cross-platform**: Windows CMD, Linux
 - **ASCII Art immersivo** con colori
 - **Gameplay identico** al gioco originale
 - **Zero dipendenze web** - funziona offline
@@ -73,7 +73,7 @@ Hai ora **DUE VERSIONI COMPLETE** di Buckshot Roulette:
 - [x] **Sistema audio** (versione web): Suoni sintetici
 - [x] **Effetti typing**: Animazioni immersive
 - [x] **Design terminale**: Estetica cyber-punk
-- [x] **Cross-platform**: Windows, Linux, macOS
+- [x] **Cross-platform**: Windows, Linux
 
 ### ✅ TECNICO
 - [x] **Web**: React + FastAPI + MongoDB ready
@@ -98,7 +98,7 @@ Hai ora **DUE VERSIONI COMPLETE** di Buckshot Roulette:
 install.bat
 play.bat
 
-# Linux/macOS  
+# Linux  
 chmod +x install.sh play.sh
 ./install.sh
 ./play.sh
@@ -118,30 +118,5 @@ chmod +x install.sh play.sh
 | **Offline** | Richiede server | ✅ Completo |
 | **Personalizzazione** | Limitata | ✅ Codice aperto |
 | **Esperienza** | Visuale moderna | Retro hacker |
-
----
-
-## 🏆 MISSIONE COMPLETATA!
-
-Hai ora due versioni complete e giocabili di Buckshot Roulette:
-
-1. **Una versione web moderna** per utenti casual
-2. **Una versione terminale hardcore** per sviluppatori e retro-gaming
-
-Entrambe condividono le stesse meccaniche core ma offrono esperienze diverse. La versione terminale è perfetta per:
-- **Sviluppatori** che adorano il terminale
-- **Retro gaming** enthusiasts  
-- **Distribuzione offline**
-- **Personalizzazione** e modding
-
-La versione web è ideale per:
-- **Utenti mainstream**
-- **Esperienza visuale moderna**
-- **Audio immersivo**
-- **Accessibilità** universale
-
-**🎯 Entrambe le versioni sono pronte per essere giocate e condivise!**
-
----
 
 *"La differenza tra vita e morte è un semplice click..."* 💀🎮
