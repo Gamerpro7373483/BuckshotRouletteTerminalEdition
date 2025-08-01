@@ -57,10 +57,13 @@ const TerminalGame = () => {
     setGameState(prev => ({ ...prev, ...result.newState }));
     
     if (result.outcome === 'blank') {
+      soundEngine.playClick();
       await typeText(`\n*CLICK*\n\n💨 SALVA! HAI AVUTO FORTUNA.\nCONTINUI A GIOCARE...\n`);
     } else if (result.outcome === 'live') {
+      soundEngine.playGunshot();
       const damageText = result.damage > 1 ? `\n🪚 LA SEGA HA FATTO DANNO DOPPIO! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
       if (result.newState.playerLives <= 0) {
+        setTimeout(() => soundEngine.playDeath(), 500);
         await typeText(`\n💥 BOOM! 💀${damageText}\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
         setTimeout(() => {
           setShowMenu(true);
