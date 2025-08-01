@@ -152,13 +152,31 @@ export const mockGameData = {
     
     const scoreGained = outcome === 'live' && target === 'opponent' ? 100 * mockGameData.initialGameState.currentRound : 0;
     
+    // Damage calculation: normal shot = 1 damage, saw active = 2 damage
+    const damage = mockGameData.initialGameState.sawActive ? 2 : 1;
+    
+    let newPlayerLives = mockGameData.initialGameState.playerLives;
+    let newAiLives = mockGameData.initialGameState.aiLives;
+    
+    if (outcome === 'live') {
+      if (target === 'self') {
+        newPlayerLives = Math.max(0, newPlayerLives - damage);
+      } else {
+        newAiLives = Math.max(0, newAiLives - damage);
+      }
+    }
+    
     return {
       outcome,
+      damage,
       scoreGained,
       newState: {
         remainingShells: Math.max(0, mockGameData.initialGameState.remainingShells - 1),
         score: mockGameData.initialGameState.score + scoreGained,
-        currentPlayer: outcome === 'blank' && target === 'self' ? 'player' : 'ai'
+        playerLives: newPlayerLives,
+        aiLives: newAiLives,
+        currentPlayer: outcome === 'blank' && target === 'self' ? 'player' : 'ai',
+        sawActive: false // Reset saw after use
       }
     };
   },
