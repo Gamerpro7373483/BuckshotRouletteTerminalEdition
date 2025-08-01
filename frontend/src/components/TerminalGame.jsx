@@ -122,10 +122,13 @@ const TerminalGame = () => {
       
       if (result.action === 'shoot_self') {
         if (result.outcome === 'blank') {
+          soundEngine.playClick();
           await typeText(`\nIl nemico si spara... *CLICK* 💨\nSALVA! Continua a giocare...\n`);
         } else {
+          soundEngine.playGunshot();
           const damageText = result.damage > 1 ? `\n🪚 IL NEMICO HA USATO LA SEGA! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
           if (result.newState.aiLives <= 0) {
+            setTimeout(() => soundEngine.playVictory(), 500);
             await typeText(`\nIl nemico si spara... 💥${damageText}\n\n🎉 IL NEMICO È MORTO! 🎉\n\nVittoria del round! +${result.scoreGained} punti`);
             setTimeout(() => nextRound(), 3000);
           } else {
@@ -134,11 +137,14 @@ const TerminalGame = () => {
         }
       } else if (result.action === 'shoot_player') {
         if (result.outcome === 'blank') {
+          soundEngine.playClick();
           await typeText(`\nIl nemico ti spara... *CLICK* 💨\nSALVA! Tocca a te!\n`);
           setGameState(prev => ({ ...prev, currentPlayer: 'player' }));
         } else {
+          soundEngine.playGunshot();
           const damageText = result.damage > 1 ? `\n🪚 IL NEMICO HA USATO LA SEGA! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
           if (result.newState.playerLives <= 0) {
+            setTimeout(() => soundEngine.playDeath(), 500);
             await typeText(`\nIl nemico ti spara... 💥💀${damageText}\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
             setTimeout(() => {
               setShowMenu(true);
