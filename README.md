@@ -4,7 +4,7 @@
 + the game having emojis the terminals will not show them but it remains usable
 # Here are your Instructions for Linux Users
 +
-
++
 # 🔫 BUCKSHOT ROULETTE - TERMINAL EDITION
 
 Una versione nativa per terminale del famoso gioco "Buckshot Roulette" di Steam, completamente giocabile da riga di comando su **Windows CMD**, **Linux Terminal** e **macOS Terminal**.
