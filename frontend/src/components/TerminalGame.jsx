@@ -108,19 +108,30 @@ const TerminalGame = () => {
         if (result.outcome === 'blank') {
           await typeText(`\nIl nemico si spara... *CLICK* 💨\nSALVA! Continua a giocare...\n`);
         } else {
-          await typeText(`\nIl nemico si spara... 💥\n\n🎉 IL NEMICO È MORTO! 🎉\n\nVittoria del round! +${result.scoreGained} punti`);
-          setTimeout(() => nextRound(), 3000);
+          const damageText = result.damage > 1 ? `\n🪚 IL NEMICO HA USATO LA SEGA! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
+          if (result.newState.aiLives <= 0) {
+            await typeText(`\nIl nemico si spara... 💥${damageText}\n\n🎉 IL NEMICO È MORTO! 🎉\n\nVittoria del round! +${result.scoreGained} punti`);
+            setTimeout(() => nextRound(), 3000);
+          } else {
+            await typeText(`\nIl nemico si spara... 💥🩸${damageText}\n\nIL NEMICO È FERITO! Vite nemico: ${'💙'.repeat(result.newState.aiLives)}\nContinua a giocare...\n`);
+          }
         }
       } else if (result.action === 'shoot_player') {
         if (result.outcome === 'blank') {
           await typeText(`\nIl nemico ti spara... *CLICK* 💨\nSALVA! Tocca a te!\n`);
           setGameState(prev => ({ ...prev, currentPlayer: 'player' }));
         } else {
-          await typeText(`\nIl nemico ti spara... 💥💀\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
-          setTimeout(() => {
-            setShowMenu(true);
-            setGameState(mockGameData.initialGameState);
-          }, 5000);
+          const damageText = result.damage > 1 ? `\n🪚 IL NEMICO HA USATO LA SEGA! (-${result.damage} vite)` : `\n(-${result.damage} vita)`;
+          if (result.newState.playerLives <= 0) {
+            await typeText(`\nIl nemico ti spara... 💥💀${damageText}\n\n${mockGameData.getDeathAnimation()}\n\nSEI MORTO! GAME OVER.\n\nPunteggio finale: ${result.newState.score}`);
+            setTimeout(() => {
+              setShowMenu(true);
+              setGameState(mockGameData.initialGameState);
+            }, 5000);
+          } else {
+            await typeText(`\nIl nemico ti spara... 💥🩸${damageText}\n\nSEI FERITO! Vite rimaste: ${'❤️'.repeat(result.newState.playerLives)}\nTocca a te!\n`);
+            setGameState(prev => ({ ...prev, currentPlayer: 'player' }));
+          }
         }
       }
     }, 3000);
