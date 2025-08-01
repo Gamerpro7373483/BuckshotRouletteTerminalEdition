@@ -4,8 +4,8 @@ export const mockGameData = {
   initialGameState: {
     currentRound: 1,
     score: 0,
-    playerLives: 3,
-    aiLives: 3,
+    playerLives: 6,
+    aiLives: 6,
     currentPlayer: 'player',
     totalShells: 0,
     liveShells: 0,
