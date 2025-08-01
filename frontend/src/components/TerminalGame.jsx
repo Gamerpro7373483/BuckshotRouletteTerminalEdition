@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { mockGameData } from '../utils/mock';
+import { soundEngine } from '../utils/soundEngine';
 
 const TerminalGame = () => {
   const [gameState, setGameState] = useState(mockGameData.initialGameState);
