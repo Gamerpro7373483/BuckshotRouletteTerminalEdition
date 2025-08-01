@@ -232,6 +232,16 @@ const TerminalGame = () => {
                 >
                   INIZIA LA PARTITA
                 </Button>
+                
+                <Button 
+                  onClick={() => {
+                    const newState = soundEngine.toggleSound();
+                    setSoundEnabled(newState);
+                  }}
+                  className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 text-sm"
+                >
+                  🔊 AUDIO: {soundEnabled ? 'ON' : 'OFF'}
+                </Button>
               </div>
             </div>
           </Card>
