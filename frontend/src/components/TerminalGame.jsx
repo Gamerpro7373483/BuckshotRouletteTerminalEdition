@@ -169,6 +169,13 @@ const TerminalGame = () => {
   const useItem = async (itemType) => {
     if (!gameState.items[itemType] || gameState.items[itemType] <= 0) return;
     
+    // Play appropriate sound for each item
+    if (itemType === 'saw') {
+      soundEngine.playSaw();
+    } else {
+      soundEngine.playItemUse();
+    }
+    
     const result = mockGameData.useItem(itemType, gameState);
     setGameState(prev => ({ ...prev, ...result.newState }));
     await typeText(result.message);
