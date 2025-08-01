@@ -162,6 +162,7 @@ const TerminalGame = () => {
   const nextRound = async () => {
     const newRound = mockGameData.startNewRound(gameState.currentRound + 1, gameState.score);
     setGameState(newRound);
+    soundEngine.playRoundStart();
     await typeText(`\n🔄 ROUND ${newRound.currentRound} 🔄\n\nIl fucile viene ricaricato...\n${newRound.totalShells} colpi: ${newRound.liveShells} letali 🔴, ${newRound.blankShells} salve ⚪\n\nNuovi oggetti disponibili!\nTocca a te...`);
   };
 
