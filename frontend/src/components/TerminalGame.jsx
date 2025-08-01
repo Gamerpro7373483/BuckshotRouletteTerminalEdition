@@ -13,7 +13,7 @@ const TerminalGame = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const terminalRef = useRef(null);
 
-  // Typing effect
+  // Typing effect with sound
   const typeText = async (text, speed = 50) => {
     setIsTyping(true);
     setCurrentText('');
@@ -21,6 +21,11 @@ const TerminalGame = () => {
     for (let i = 0; i <= text.length; i++) {
       await new Promise(resolve => setTimeout(resolve, speed));
       setCurrentText(text.slice(0, i));
+      
+      // Add typing sound occasionally
+      if (i < text.length && Math.random() < 0.3) {
+        soundEngine.playType();
+      }
     }
     setIsTyping(false);
   };
