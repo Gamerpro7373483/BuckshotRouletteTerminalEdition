@@ -296,6 +296,7 @@ const TerminalGame = () => {
                 <div>Letali stimati: {gameState.knownLiveShells}</div>
                 <div>Salve stimate: {gameState.knownBlankShells}</div>
                 <div>Turno: {gameState.currentPlayer === 'player' ? 'TUO' : 'NEMICO'}</div>
+                {gameState.sawActive && <div className="text-red-400 animate-pulse">🪚 SEGA ATTIVA! Prossimo colpo: DANNO DOPPIO</div>}
                 <div className="text-yellow-300">
                   {gameState.currentPlayer === 'ai' && '🤖 AI sta pensando...'}
                 </div>
